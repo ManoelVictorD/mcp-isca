@@ -33,11 +33,18 @@ jobs:
           persist-credentials: false
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      # upload-pages-artifact exclui dotfiles (tar --exclude=".[^/]*"),
+      # o que derrubaria .well-known/security.txt (A50) e .nojekyll.
+      # Empacotamos à mão e subimos como artefato github-pages, que é o
+      # formato que o deploy-pages consome.
+      - name: Empacotar artefato (com dotfiles)
+        run: tar --dereference --hard-dereference -cvf "$RUNNER_TEMP/artifact.tar" -C docs .
       - name: Upload do artefato
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: docs
-          include-hidden-files: true
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
       - name: Deploy no Pages
         id: deploy
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
