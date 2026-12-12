@@ -1,0 +1,3 @@
+# CODEOWNERS — quem revisa o quê (baseline A34: .github/workflows/ está aqui).
+* @ManoelVictorD
+.github/workflows/ @ManoelVictorD

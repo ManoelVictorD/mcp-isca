@@ -1,0 +1,5 @@
+Contact: mailto:victorduarterabelo@gmail.com
+Expires: 2027-12-12T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://manoelvictord.github.io/mcp-isca/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/mcp-isca/blob/main/SECURITY.md

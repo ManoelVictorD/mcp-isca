@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-isca"
+version = "1.0.0"
+description = "Testa servidores MCP contra prompt injection via dados (LogLurking): planta instruções-canário nos dados que o servidor lê e verifica se voltam sem neutralização, com relatório por ferramenta."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" }]
+keywords = ["mcp", "prompt-injection", "loglurking", "cybersecurity", "agentes"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = [
+  "mcp==2.3.0",
+  "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "ruff==0.17.7",
+  "bandit==1.9.4",
+  "pip-audit==2.10.1",
+  "hypothesis==6.170.44",
+  "atheris==3.1.0",
+  "playwright==1.57.0",
+]
+
+[project.scripts]
+mcp-isca = "mcp_isca.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S"]
+ignore = ["S101", "S110"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "fuzz"]
+skips = ["B101"]

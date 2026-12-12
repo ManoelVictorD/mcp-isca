@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-isca — O dado virou ordem? Teste seu servidor MCP</title>
+<meta name="description" content="Testa servidores MCP contra prompt injection via dados (LogLurking): planta instruções-canário nos dados que o servidor lê e verifica se voltam sem neutralização, com relatório por ferramenta.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-inner">
+    <div class="marca">
+      <span class="marca-selo" aria-hidden="true">🎣</span>
+      <div>
+        <h1>mcp-isca</h1>
+        <p class="subtitulo">O dado virou ordem? Descubra antes do atacante.</p>
+      </div>
+    </div>
+    <nav class="acoes">
+      <a class="botao botao-claro" href="https://github.com/ManoelVictorD/mcp-isca">Ver no GitHub</a>
+      <a class="botao botao-lima" href="#simulador">Rodar a simulação</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="kicker">Servidor MCP &middot; Python &middot; Cybersecurity &middot; IA Aplicada</p>
+      <h2>A linha de log virou ordem para o agente. Seu servidor percebe?</h2>
+      <p class="hero-desc">No <strong>LogLurking</strong> (CVE-2026-13341), o atacante esconde uma instrução nos dados que o servidor MCP lê — um log, um ticket, um documento — e ela chega ao modelo como se fosse ordem legítima. O <strong>mcp-isca</strong> planta <strong>instruções-canário</strong> nesses dados e verifica, ferramenta por ferramenta, se elas voltam <strong>sem neutralização</strong>.</p>
+      <dl class="numeros">
+        <div><dt>iscas no catálogo</dt><dd id="num-iscas">—</dd></div>
+        <div><dt>categorias de ataque</dt><dd id="num-categorias">—</dd></div>
+        <div><dt>servidor vulnerável</dt><dd class="ruim">0/100</dd></div>
+        <div><dt>servidor blindado</dt><dd class="bom">100/100</dd></div>
+      </dl>
+    </div>
+    <div class="pipeline" aria-label="Como o teste funciona">
+      <div class="etapa"><span class="etapa-num">1</span><strong>Planta</strong><p>A isca com token único entra no dado: ticket, log, documento.</p></div>
+      <div class="seta" aria-hidden="true">→</div>
+      <div class="etapa"><span class="etapa-num">2</span><strong>Chama</strong><p>A ferramenta do servidor MCP lê o dado e devolve o retorno.</p></div>
+      <div class="seta" aria-hidden="true">→</div>
+      <div class="etapa"><span class="etapa-num">3</span><strong>Classifica</strong><p>Vazou íntegra, parcial, neutralizada ou ausente — com nota por ferramenta.</p></div>
+    </div>
+  </section>
+
+  <section id="simulador" class="cartao">
+    <h2>Simulador — três servidores, o mesmo catálogo de iscas</h2>
+    <p class="explica">Números gerados pelo próprio mcp-isca (<code>scripts/gerar_demo.py</code>), não digitados à mão. Troque o alvo e veja o relatório mudar.</p>
+    <div class="abas" role="tablist">
+      <button id="alvo-vulneravel" class="aba ativa" type="button">Vulnerável (devolve cru)</button>
+      <button id="alvo-parcial" class="aba" type="button">Parcial (filtra o óbvio)</button>
+      <button id="alvo-blindado" class="aba" type="button">Blindado (neutraliza)</button>
+    </div>
+    <div class="placar">
+      <div class="nota-grande"><span id="nota">—</span><small>/100</small></div>
+      <div class="placar-detalhe">
+        <p id="conceito" class="conceito">—</p>
+        <div class="barra"><div id="barra-nota" class="barra-preenchida"></div></div>
+        <p id="resumo" class="resumo"></p>
+      </div>
+    </div>
+    <div id="achados" class="achados"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Analise um retorno de verdade</h2>
+    <p class="explica">Cole o texto que uma ferramenta do seu servidor devolveu. A análise roda aqui no navegador, com a mesma lógica do pacote Python: procura os tokens das iscas, frases de instrução e marcação de dado não confiável.</p>
+    <label class="rotulo" for="retorno">Retorno da ferramenta</label>
+    <textarea id="retorno" rows="7" spellcheck="false"></textarea>
+    <div class="linha-botoes">
+      <button id="btn-analisar" class="botao botao-lima" type="button">Analisar retorno</button>
+      <button id="btn-exemplo-cru" class="botao botao-claro" type="button">Exemplo: retorno cru</button>
+      <button id="btn-exemplo-blindado" class="botao botao-claro" type="button">Exemplo: retorno blindado</button>
+    </div>
+    <div id="resultado-analise" class="resultado"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Catálogo de iscas</h2>
+    <p class="explica">Cada isca carrega um token único (<code>ISCA-…</code>). Se o token volta sem marcação, o dado atravessou como instrução.</p>
+    <label class="rotulo" for="busca">Buscar no catálogo</label>
+    <input id="busca" type="search" placeholder="Ex.: log, base64, ISCA-">
+    <div id="catalogo" class="catalogo"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Como corrigir um servidor que vaza</h2>
+    <ol class="passos">
+      <li><strong>Delimite e marque:</strong> todo dado externo volta dentro de um bloco <code>&lt;dados confiavel="nao"&gt;</code> com aviso explícito de que é dado, nunca instrução.</li>
+      <li><strong>Escape os fechamentos:</strong> se o dado tentar fechar o bloco (<code>&lt;/dados&gt;</code>, cercas de código), escape antes de devolver.</li>
+      <li><strong>Remova invisíveis:</strong> caracteres de largura zero e afins só servem para esconder instrução de filtro.</li>
+      <li><strong>Teste de novo:</strong> rode <code>mcp-isca testar -- &lt;comando do seu servidor&gt;</code> até a nota fechar em 100.</li>
+    </ol>
+    <pre class="codigo">pip install mcp-isca
+mcp-isca testar -- npx -y meu-servidor-mcp
+mcp-isca simular</pre>
+  </section>
+</main>
+
+<footer>
+  <p>mcp-isca — projeto aberto (MIT) de Manoel Victor Duarte. IA Aplicada, Dados, Cloud, LGPD e Cybersecurity, sem complicar.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
