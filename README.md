@@ -68,7 +68,6 @@ Toda saída do servidor passa pelo neutralizador: o relatório fala *de* iscas s
 - O comando do servidor testado é sempre indicado explicitamente por quem roda — o mcp-isca nunca baixa nem executa pacote por conta própria. Vete qualquer servidor MCP antes de instalar (proveniência, versão pinada, histórico de publicação).
 - Validação de entrada em cada ferramenta, limite de chamadas por minuto, teto de tamanho de resposta e saída neutralizada.
 - Vulnerabilidade? Veja [SECURITY.md](SECURITY.md). Modelo de ameaças em [THREAT-MODEL.md](THREAT-MODEL.md).
-<!-- CANARY-A49 -->
 
 ## Desenvolvimento
 

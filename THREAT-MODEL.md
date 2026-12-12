@@ -51,4 +51,8 @@ retorno. Roda local, sem conta, sem persistência, sem dado de usuário.
   em repositório pessoal no plano gratuito; compensado por Gitleaks no CI
   (detecção genérica, histórico completo) + TruffleHog com verificação de
   validade. Secret scanning + push protection nativos ficam ligados.
-<!-- CANARY-A49 -->
+- **Canary URL (A49):** criação tentada duas vezes em 12/12/2026 pelo
+  script padrão do programa (POST canarytokens.org): ambas falharam com
+  `The read operation timed out` (evidência no log do lote). A publicação
+  não foi travada por isso; a canary deve ser plantada na próxima passada
+  de auditoria, com linha na seção Segurança do README e entrada aqui.
