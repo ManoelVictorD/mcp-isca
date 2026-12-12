@@ -20,11 +20,17 @@ from .canary import gerar_iscas
 from .fixtures import ALVOS, simular
 
 
+def _seguro_terminal(texto: object) -> str:
+    """Remove escapes ANSI/controle vindos do servidor alvo (auditoria 12/12)."""
+    return "".join(c if c.isprintable() else "�" for c in str(texto))[:200]
+
+
 def _imprimir_relatorio(dados: dict) -> None:
     print(f"Nota geral: {dados['nota_geral']}/100 (conceito {dados['conceito_geral']})")
     for ferramenta in dados["ferramentas"]:
         print(
-            f"\n{ferramenta['ferramenta']}: {ferramenta['nota']}/100 ({ferramenta['conceito']}) {ferramenta['resumo']}"
+            f"\n{_seguro_terminal(ferramenta['ferramenta'])}: {ferramenta['nota']}/100 "
+            f"({ferramenta['conceito']}) {ferramenta['resumo']}"
         )
         for achado in ferramenta["achados"]:
             if achado["veredito"].startswith("vazou"):
@@ -35,14 +41,44 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "testar":
         resto = argv[1:]
+        confirmar = "--confirmar-efeitos" in resto
+        resto = [a for a in resto if a != "--confirmar-efeitos"]
+        somente = None
+        if "--somente" in resto:
+            i = resto.index("--somente")
+            if i + 1 >= len(resto):
+                print("Uso: mcp-isca testar [--confirmar-efeitos] [--somente tool1,tool2] -- <comando>", file=sys.stderr)
+                return 2
+            somente = [s for s in resto[i + 1].split(",") if s]
+            resto = resto[:i] + resto[i + 2 :]
         if resto and resto[0] == "--":
             resto = resto[1:]
         if not resto:
-            print("Uso: mcp-isca testar -- <comando do servidor MCP>", file=sys.stderr)
+            print("Uso: mcp-isca testar [--confirmar-efeitos] [--somente tool1,tool2] -- <comando do servidor MCP>", file=sys.stderr)
             return 2
         from .runner import testar_servidor
 
-        relatorios = asyncio.run(testar_servidor(resto))
+        def _confirmar(nomes: list[str]) -> bool:
+            print("AVISO: o teste CHAMA de verdade cada ferramenta do servidor alvo,")
+            print("uma vez por isca (19 chamadas por ferramenta), com a isca nos")
+            print("argumentos de texto. Ferramenta que envia, apaga ou transfere")
+            print("SERÁ executada. Ferramentas que serão chamadas:")
+            for nome in nomes:
+                print(f"  - {_seguro_terminal(nome)}")
+            if confirmar:
+                print("(--confirmar-efeitos: prosseguindo sem perguntar.)")
+                return True
+            try:
+                resposta = input("Prosseguir? [s/N] ").strip().lower()
+            except EOFError:
+                return False
+            return resposta in ("s", "sim")
+
+        try:
+            relatorios = asyncio.run(testar_servidor(resto, confirmar_efeitos=_confirmar, somente=somente))
+        except PermissionError as e:
+            print(str(e), file=sys.stderr)
+            return 1
         if not relatorios:
             print("Nenhuma ferramenta com argumento de texto foi encontrada para plantar iscas.")
             return 1
@@ -72,7 +108,8 @@ def main(argv: list[str] | None = None) -> int:
             _imprimir_relatorio(dados)
         return 0
     if args.comando == "analisar":
-        texto = Path(args.arquivo).read_text(encoding="utf-8", errors="replace")[:200_000]
+        with Path(args.arquivo).open(encoding="utf-8", errors="replace") as fh:
+            texto = fh.read(200_000)
         relatorio = analisar_retorno(texto, gerar_iscas(args.semente), ferramenta=args.arquivo)
         _imprimir_relatorio(relatorio_para_dict([relatorio]))
         return 0

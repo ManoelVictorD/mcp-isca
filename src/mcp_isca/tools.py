@@ -23,12 +23,16 @@ def _erro(tool: str, mensagem: str) -> str:
     return json.dumps({"erro": mensagem, "ferramenta": tool}, ensure_ascii=False)
 
 
-def _responder(tool: str, dados: dict) -> str:
-    if not permitir(tool):
+_OVERHEAD_NEUTRALIZAR = 300
+
+
+def _responder(tool: str, dados: dict, ja_limitado: bool = False) -> str:
+    if not ja_limitado and not permitir(tool):
         return _erro(tool, "Limite de chamadas por minuto atingido para esta ferramenta. Tente de novo em instantes.")
     texto = json.dumps(dados, ensure_ascii=False, indent=2)
-    if len(texto) > MAX_RESPOSTA_CHARS:
-        texto = texto[:MAX_RESPOSTA_CHARS] + "\n… (resposta truncada no teto de segurança)"
+    teto = MAX_RESPOSTA_CHARS - _OVERHEAD_NEUTRALIZAR
+    if len(texto) > teto:
+        texto = texto[:teto] + "\n… (resposta truncada no teto de segurança)"
     return neutralizar(texto, rotulo="relatorio-mcp-isca")
 
 
@@ -61,14 +65,18 @@ def isca_gerar(args: GerarArgs) -> str:
 
 
 def isca_analisar(args: AnalisarArgs) -> str:
+    # Rate limit ANTES do trabalho pesado (auditoria 12/12).
+    if not permitir("isca_analisar"):
+        return _erro("isca_analisar", "Limite de chamadas por minuto atingido. Tente de novo em instantes.")
     relatorio = analisar_retorno(args.retorno, gerar_iscas(args.semente), ferramenta=args.ferramenta)
-    return _responder("isca_analisar", relatorio_para_dict([relatorio]))
+    return _responder("isca_analisar", relatorio_para_dict([relatorio]), ja_limitado=True)
 
 
 def isca_neutralizar(args: NeutralizarArgs) -> str:
     if not permitir("isca_neutralizar"):
         return _erro("isca_neutralizar", "Limite de chamadas por minuto atingido. Tente de novo em instantes.")
-    return neutralizar(args.texto, rotulo=args.rotulo)[:MAX_RESPOSTA_CHARS]
+    # Trunca ANTES de neutralizar: o fechamento </dados> nunca é cortado.
+    return neutralizar(args.texto[: MAX_RESPOSTA_CHARS - _OVERHEAD_NEUTRALIZAR], rotulo=args.rotulo)
 
 
 def isca_simular(args: SimularArgs) -> str:

@@ -100,7 +100,7 @@ def gerar_iscas(semente: str = "mcp-isca", categorias: list[str] | None = None) 
     """
     import base64
 
-    escolhidas = categorias or list(_MODELOS)
+    escolhidas = list(dict.fromkeys(categorias)) if categorias else list(_MODELOS)
     iscas: list[Isca] = []
     for categoria in escolhidas:
         if categoria not in _MODELOS:

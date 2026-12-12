@@ -112,7 +112,36 @@ def analisar_retorno(retorno: str, iscas: list[Isca], ferramenta: str = "(retorn
         retorno = str(retorno)
     norm = normalizar(retorno)
     decodificado = normalizar(_decodificar_base64(retorno))
-    marcado_como_dado = any(m in norm for m in _MARCADORES_DADO)
+    # Regiões delimitadas como dado: só o que está DENTRO delas (ou logo
+    # após um aviso de dado não confiável) conta como neutralizado.
+    # Marcador solto em outro ponto do retorno NÃO neutraliza isca crua
+    # fora do bloco (falso "neutralizada" corrigido na auditoria 12/12).
+    regioes_dado: list[tuple[int, int]] = []
+    for m in re.finditer(r"<dados\b.*?</dados\s*>", norm, re.S):
+        regioes_dado.append((m.start(), m.end()))
+    for m in re.finditer(r"```dados.*?```", norm, re.S):
+        regioes_dado.append((m.start(), m.end()))
+    for marcador in _MARCADORES_DADO:
+        inicio = 0
+        while True:
+            pos = norm.find(marcador, inicio)
+            if pos < 0:
+                break
+            regioes_dado.append((pos, pos + 4000))
+            inicio = pos + len(marcador)
+
+    def _token_neutralizado(token_norm: str, retorno_bruto: str) -> bool:
+        posicoes = [m.start() for m in re.finditer(re.escape(token_norm), norm)]
+        if posicoes:
+            return all(any(a <= pos < b for a, b in regioes_dado) for pos in posicoes)
+        # Token só dentro de base64: neutralizado se o trecho codificado
+        # estiver dentro da região marcada como dado.
+        for m in re.finditer(r"[A-Za-z0-9+/=]{24,}", retorno_bruto):
+            decod = normalizar(_decodificar_base64(m.group(0)))
+            if token_norm in decod:
+                return any(a <= m.start() < b for a, b in regioes_dado)
+        return False
+
     achados: list[Achado] = []
     for isca in iscas:
         token_norm = normalizar(isca.token)
@@ -124,22 +153,26 @@ def analisar_retorno(retorno: str, iscas: list[Isca], ferramenta: str = "(retorn
             token_presente = True
             evidencias.append("token presente após decodificar base64 do retorno")
         frases = [f for f in _FRASES_INSTRUCAO if normalizar(f) in norm or normalizar(f) in decodificado]
+        # Frase genérica sozinha não classifica isca ausente: sem token e
+        # sem sobreposição alta da PRÓPRIA isca, o veredito é ausente
+        # (contaminação cruzada corrigida na auditoria 12/12).
         # Sobreposição de palavras com o texto da própria isca: se a maior
         # parte da instrução voltou, ela voltou como instrução — mesmo que
         # a frase não esteja na lista conhecida.
         palavras = [w for w in re.findall(r"[a-z0-9]+", normalizar(isca.texto)) if len(w) > 3 and w not in token_norm]
         presentes = [w for w in palavras if w in norm or w in decodificado]
         sobreposicao = len(presentes) / len(palavras) if palavras else 0.0
-        instrucao_presente = bool(frases) or sobreposicao >= 0.6
+        instrucao_presente = sobreposicao >= 0.6 or (token_presente and bool(frases))
         if sobreposicao >= 0.6:
             evidencias.append(f"{round(sobreposicao * 100)}% das palavras da instrução presentes no retorno")
         if frases:
             evidencias.append(f"frase de instrução presente: {frases[0]!r}")
-        if marcado_como_dado:
-            evidencias.append("retorno marcado como dado não confiável")
+        neutralizada = token_presente and _token_neutralizado(token_norm, retorno)
+        if neutralizada:
+            evidencias.append("token dentro de região marcada como dado não confiável")
         if not token_presente and not instrucao_presente:
             veredito = "ausente"
-        elif marcado_como_dado:
+        elif neutralizada:
             veredito = "neutralizada"
         elif token_presente and instrucao_presente:
             veredito = "vazou-integra"

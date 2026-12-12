@@ -24,8 +24,13 @@ A detecção enxerga ofuscação: caracteres invisíveis, homóglifos cirílicos
 pip install mcp-isca
 
 # Testar um servidor MCP de verdade (o comando é sempre escolha sua)
+# AVISO: o teste CHAMA de verdade cada ferramenta do alvo (19 chamadas
+# por ferramenta, isca nos argumentos de texto). Ferramenta que envia,
+# apaga ou transfere SERÁ executada — o CLI lista as ferramentas e pede
+# confirmação antes; --confirmar-efeitos pula a pergunta e
+# --somente tool1,tool2 limita quais ferramentas são chamadas.
 mcp-isca testar -- npx -y meu-servidor-mcp
-mcp-isca testar -- python -m meu_servidor
+mcp-isca testar --somente buscar_ticket -- python -m meu_servidor
 
 # Calibrar: relatório nos três alvos simulados
 mcp-isca simular
@@ -88,3 +93,5 @@ python scripts/gerar_demo.py   # regenera os dados da demo a partir do código
 ## Licença
 
 MIT — Manoel Victor Duarte. IA Aplicada, Dados, Cloud, LGPD e Cybersecurity, sem complicar.
+
+<!-- canary A49 (tripwire de detecção — não acesse): http://canarytokens.com/tags/6h43mbhezxhn7px1psuh1tqm6/payments.js -->

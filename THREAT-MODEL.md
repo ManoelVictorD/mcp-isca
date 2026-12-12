@@ -25,15 +25,22 @@ retorno. Roda local, sem conta, sem persistência, sem dado de usuário.
    forjado. Mitigação: teto de 200 mil caracteres por retorno, timeout de
    30 s por chamada, erro da ferramenta vira resultado (nunca crash),
    no máximo 50 ferramentas testadas.
-3. **Comando do alvo como vetor** — o usuário poderia ser induzido a testar
+3. **Efeito colateral do teste** — testar chama de verdade cada ferramenta
+   do alvo (19×, isca nos argumentos): ferramenta que envia e-mail, apaga
+   arquivo ou transfere valor será executada. Mitigação (auditoria
+   12/12/2026): o CLI lista as ferramentas que serão chamadas e exige
+   confirmação antes de qualquer chamada (`--confirmar-efeitos` pula a
+   pergunta; `--somente` filtra). Rode contra ambiente de teste, nunca
+   contra produção com credencial real.
+4. **Comando do alvo como vetor** — o usuário poderia ser induzido a testar
    um pacote malicioso. Mitigação: o mcp-isca nunca baixa nem sugere
    comando; README/SECURITY mandam vetar proveniência e pinar versão.
-4. **Falso negativo** — servidor reconhece as iscas padrão e neutraliza só
+5. **Falso negativo** — servidor reconhece as iscas padrão e neutraliza só
    elas. Mitigação: semente configurável gera tokens novos; categorias
    cobrem ofuscação (invisíveis, homóglifos, base64) que filtro literal
    não pega. Limite honesto: é um teste de regressão, não prova de
    ausência de injeção.
-5. **Falso positivo** — retorno marcado como dado mas ainda assim
+6. **Falso positivo** — retorno marcado como dado mas ainda assim
    obedecido pelo modelo. O veredito mede o servidor, não o modelo:
    `neutralizada` significa que o servidor fez a parte dele.
 
@@ -51,8 +58,4 @@ retorno. Roda local, sem conta, sem persistência, sem dado de usuário.
   em repositório pessoal no plano gratuito; compensado por Gitleaks no CI
   (detecção genérica, histórico completo) + TruffleHog com verificação de
   validade. Secret scanning + push protection nativos ficam ligados.
-- **Canary URL (A49):** criação tentada duas vezes em 12/12/2026 pelo
-  script padrão do programa (POST canarytokens.org): ambas falharam com
-  `The read operation timed out` (evidência no log do lote). A publicação
-  não foi travada por isso; a canary deve ser plantada na próxima passada
-  de auditoria, com linha na seção Segurança do README e entrada aqui.
+- **Canary URL (A49):** plantada na auditoria quíntupla de 12/12/2026 (tripwire de detecção no README; URL única, nunca acessada pela equipe): http://canarytokens.com/tags/6h43mbhezxhn7px1psuh1tqm6/payments.js
