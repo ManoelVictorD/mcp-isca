@@ -137,9 +137,7 @@ async def testar_servidor(
                 if somente:
                     ferramentas = [f for f in ferramentas if f.name in somente]
                 if confirmar_efeitos is not None and not confirmar_efeitos([f.name for f in ferramentas]):
-                    raise PermissionError(
-                        "Teste cancelado: nenhuma ferramenta do servidor alvo foi chamada."
-                    )
+                    raise PermissionError("Teste cancelado: nenhuma ferramenta do servidor alvo foi chamada.")
                 for ferramenta in ferramentas:
                     achados = []
                     for isca in iscas:

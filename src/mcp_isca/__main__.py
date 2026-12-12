@@ -19,6 +19,8 @@ from .analyze import analisar_retorno, relatorio_para_dict
 from .canary import gerar_iscas
 from .fixtures import ALVOS, simular
 
+USO_TESTAR = "Uso: mcp-isca testar [--confirmar-efeitos] [--somente tool1,tool2] -- <comando>"
+
 
 def _seguro_terminal(texto: object) -> str:
     """Remove escapes ANSI/controle vindos do servidor alvo (auditoria 12/12)."""
@@ -47,22 +49,14 @@ def main(argv: list[str] | None = None) -> int:
         if "--somente" in resto:
             i = resto.index("--somente")
             if i + 1 >= len(resto):
-                print(
-                    "Uso: mcp-isca testar [--confirmar-efeitos] "
-                    "[--somente tool1,tool2] -- <comando>",
-                    file=sys.stderr,
-                )
+                print(USO_TESTAR, file=sys.stderr)
                 return 2
             somente = [s for s in resto[i + 1].split(",") if s]
             resto = resto[:i] + resto[i + 2 :]
         if resto and resto[0] == "--":
             resto = resto[1:]
         if not resto:
-            print(
-                "Uso: mcp-isca testar [--confirmar-efeitos] "
-                "[--somente tool1,tool2] -- <comando do servidor MCP>",
-                file=sys.stderr,
-            )
+            print(USO_TESTAR, file=sys.stderr)
             return 2
         from .runner import testar_servidor
 
