@@ -58,4 +58,4 @@ retorno. Roda local, sem conta, sem persistência, sem dado de usuário.
   em repositório pessoal no plano gratuito; compensado por Gitleaks no CI
   (detecção genérica, histórico completo) + TruffleHog com verificação de
   validade. Secret scanning + push protection nativos ficam ligados.
-- **Canary URL (A49):** plantada na auditoria quíntupla de 12/12/2026 (tripwire de detecção no README; URL única, nunca acessada pela equipe): http://canarytokens.com/tags/6h43mbhezxhn7px1psuh1tqm6/payments.js
+- **Canary URL (A49):** plantada na auditoria quíntupla de 12/12/2026 (tripwire de detecção no README; URL única, nunca acessada pela equipe): https://canarytokens.com/tags/6h43mbhezxhn7px1psuh1tqm6/payments.js
