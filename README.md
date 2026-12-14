@@ -95,3 +95,6 @@ python scripts/gerar_demo.py   # regenera os dados da demo a partir do código
 MIT — Manoel Victor Duarte. IA Aplicada, Dados, Cloud, LGPD e Cybersecurity, sem complicar.
 
 <!-- canary A49 (tripwire de detecção — não acesse): https://canarytokens.com/tags/6h43mbhezxhn7px1psuh1tqm6/payments.js -->
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
