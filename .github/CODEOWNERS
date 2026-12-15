@@ -1,3 +1,8 @@
 # CODEOWNERS — quem revisa o quê (baseline A34: .github/workflows/ está aqui).
 * @ManoelVictorD
 .github/workflows/ @ManoelVictorD
+# A70: config de agente/IDE e codigo executavel — revisao do mantenedor.
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
