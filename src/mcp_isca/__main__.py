@@ -119,7 +119,12 @@ def main(argv: list[str] | None = None) -> int:
     from .server import mcp
 
     transporte = getattr(args, "transporte", "stdio")
-    mcp.run(transport=transporte)
+    if transporte == "stdio":
+        mcp.run(transport=transporte)
+    else:
+        # Bind explícito loopback (15/12): HTTP/SSE sem autenticação
+        # nunca escuta fora da máquina por padrão do SDK.
+        mcp.run(transport=transporte, host="127.0.0.1", port=8000)
     return 0
 
 
