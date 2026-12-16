@@ -1,0 +1,6 @@
+{
+  "atualizado_em": "2026-12-16",
+  "validade_dias": 90,
+  "fonte": "taxonomia de iscas do próprio projeto (src/mcp_isca/canary.py); demo gerada por scripts/gerar_demo.py --check no CI",
+  "natureza": "dados sintéticos de teste (canários), sem dado real; revisão trimestral da taxonomia"
+}

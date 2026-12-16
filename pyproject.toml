@@ -55,3 +55,14 @@ ignore = ["S101", "S110"]
 [tool.bandit]
 exclude_dirs = ["tests", "fuzz"]
 skips = ["B101"]
+
+# Elevação onda 3 (16/12/2026): cobertura medida 84,2% com branch e travada
+# em ratchet (fail_under); mutação dirigida em scripts/mutation_check.py no CI.
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 84
+show_missing = true
+

@@ -131,3 +131,4 @@ fetch("data/demo.json").then(function (r) { return r.json(); }).then(function (d
   el("btn-exemplo-blindado").addEventListener("click", function () { exemplo(true); });
   el("busca").addEventListener("input", function (e) { mostrarCatalogo(e.target.value); });
 });
+

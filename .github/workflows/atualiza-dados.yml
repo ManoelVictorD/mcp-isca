@@ -1,0 +1,27 @@
+# Frescor de dados (elevação onda 3, 16/12/2026): falha quando a validade
+# registrada em data/frescor.json vence — dado vencido nunca passa em silêncio.
+# Actions fixadas por SHA (mesmos pins do ci.yml) + actions.lock.
+name: Atualiza dados (frescor)
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frescor:
+    name: validade dos dados embarcados
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12.16"
+      - name: Conferir validade (data/frescor.json)
+        run: python scripts/frescor_check.py

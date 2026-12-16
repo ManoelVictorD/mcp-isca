@@ -48,3 +48,17 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 GAPs abertos nesta data (revisado 15/12/2026): Acessibilidade, Visual/regressão, Performance, Carga, Estresse, Soak, Spike, Pentest, Mutação, Compatibilidade, Dispositivo, Responsivo, Offline/PWA, Migração/dados, Backup/restore, i18n.
+
+## Elevação onda 3 (16/12/2026) — evidência executável (não-visual)
+
+| Camada | Ferramenta real + comando | Resultado medido |
+|---|---|---|
+| Coverage | pytest-cov 7.1.0, `pytest --cov=src` no CI, `fail_under = 84` (ratchet medido) | 84,2% com branch |
+| Mutação | `scripts/mutation_check.py` + `mutation.config.json` (3 mutantes de produção, score_break 100, restauração por hash) no CI | 3/3 mortos, score 100% |
+| Performance | p95 do motor em `tests/test_elevacao_onda3.py` (orçamento 1000ms) | dentro do orçamento |
+| Snapshot | `tests/snapshots/` conferido em `tests/test_elevacao_onda3.py` | verde |
+| Frescor de dados | `data/frescor.json` + `scripts/frescor_check.py` no CI e em `atualiza-dados.yml` (semanal); taxonomia sintética de iscas, demo conferida por gerar_demo --check | dentro da validade |
+
+Axe/visual/monolito com mudança de interface: **aguardando** — pausa de design de 16/12/2026; nenhuma mudança visual/interface nesta onda. Os GAPs dessas camadas seguem nomeados acima, sem alegação de fechamento.
+Os demais GAPs nomeados acima seguem abertos com dono/prazo (regra 23);
+nada aqui declara o repositório impecável.

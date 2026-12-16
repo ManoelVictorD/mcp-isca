@@ -1,0 +1,50 @@
+{
+  "score_break": 100,
+  "mutantes": [
+    {
+      "nome": "conceito-a-90",
+      "arquivo": "src/mcp_isca/analyze.py",
+      "de": "return \"A\" if nota >= 90",
+      "para": "return \"A\" if nota > 90",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_elevacao_onda3.py::test_nota_e_conceito_nos_limites"
+      ]
+    },
+    {
+      "nome": "peso-vazou-parcial",
+      "arquivo": "src/mcp_isca/analyze.py",
+      "de": "\"vazou-parcial\": 0.6",
+      "para": "\"vazou-parcial\": 0.0",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_elevacao_onda3.py::test_nota_e_conceito_nos_limites"
+      ]
+    },
+    {
+      "nome": "neutralizar-delimitador",
+      "arquivo": "src/mcp_isca/neutralize.py",
+      "de": "limpo = limpo.replace(\"```\", \"´´´\")",
+      "para": "limpo = limpo",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_elevacao_onda3.py::test_neutralizar_remove_cerca_markdown"
+      ]
+    }
+  ]
+}

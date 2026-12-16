@@ -58,7 +58,11 @@ jobs:
       - name: Bandit (SAST Python)
         run: bandit -r src -ll
       - name: Testes (inclui E2E MCP real)
-        run: pytest -q
+        run: pytest -q --cov=src --cov-report=term-missing
+      - name: Mutação dirigida + frescor (onda 3)
+        run: |
+          python scripts/mutation_check.py
+          python scripts/frescor_check.py
       - name: Verificar dados da demo
         run: python scripts/gerar_demo.py --check
 
@@ -285,3 +289,4 @@ jobs:
           persist-credentials: false
       - name: Verificar lockfile
         uses: github/gh-actions-lock@5fa07d19c267d19e29f4341f10fdf7f516375038 # verify/v0.5.1
+
