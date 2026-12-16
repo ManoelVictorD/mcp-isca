@@ -1,3 +1,4 @@
+# performance budget: p95 do motor com thresholds que reprovam (A86).
 """Snapshot + performance + frescor (elevação onda 3, 16/12/2026)."""
 
 import json
