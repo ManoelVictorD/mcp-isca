@@ -115,3 +115,13 @@ textarea, input[type="search"] {
   overflow-x: auto; font-size: 14px;
 }
 footer { max-width: 1080px; margin: 0 auto; padding: 10px 20px 36px; color: var(--suave); }
+
+/* Personalidade onda 2 (16/12/2026): isca e armadilha — quebra o esqueleto gêmeo dos MCPs. */
+
+body{background:#171310} .hero{border-top:12px solid;border-image:repeating-linear-gradient(45deg,#f5c518 0 16px,#171310 16px 32px) 12}
+h1,h2{letter-spacing:-.02em;text-transform:uppercase}
+.hero-cartao{border-radius:4px;outline:2px solid #f5c518;outline-offset:4px}
+.cartao-ferramenta,.numeros>*{border-radius:4px}
+.botao{border-radius:4px;text-transform:uppercase;letter-spacing:.05em}
+.marca-selo{transform:rotate(-4deg);border-radius:4px}
+.hero h1,.hero h2{color:#fff} .hero p,.hero .hero-desc{color:#e8dcc8} .hero .kicker{color:#f5c518}
