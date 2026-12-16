@@ -11,9 +11,24 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
+
+
+def _purgar_bytecode(path: Path) -> None:
+    """Remove o .pyc do arquivo mutado.
+
+    Sem isso, um mutante do mesmo tamanho do original restaurado no mesmo
+    segundo mantém o bytecode mutado válido (invalidação do CPython é por
+    mtime+size) e o próximo passo do CI importa código mutado — foi o que
+    fez `gerar_demo.py --check` divergir no CI de 16/12/2026.
+    """
+    cache = path.parent / "__pycache__"
+    if cache.is_dir():
+        for pyc in cache.glob(f"{path.stem}.*.pyc"):
+            pyc.unlink(missing_ok=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -35,8 +50,11 @@ def main(argv: list[str] | None = None) -> int:
             path.write_text(texto.replace(mutante["de"], mutante["para"]), encoding="utf-8")
             comando = [sys.executable if c == "{python}" else c for c in mutante["comando"]]
             # comando vem do mutation.config.json versionado do próprio repo (sem shell)
+            # PYTHONDONTWRITEBYTECODE: o teste do mutante não pode gravar .pyc
+            # do código mutado (ver _purgar_bytecode).
+            env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
             resultado = subprocess.run(  # noqa: S603
-                comando, capture_output=True, text=True, timeout=300, check=False
+                comando, capture_output=True, text=True, timeout=300, check=False, env=env
             )
             if resultado.returncode == 0:
                 print(f"SOBREVIVEU: {mutante['nome']} ({path}) — teste alvo passou com o mutante.")
@@ -45,6 +63,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"morto: {mutante['nome']} ({path})")
         finally:
             path.write_bytes(original)
+            _purgar_bytecode(path)
             if hashlib.sha256(path.read_bytes()).hexdigest() != hashlib.sha256(original).hexdigest():
                 print(f"ERRO: restauração de {path} divergiu do original.")
                 erro_restauracao = True
