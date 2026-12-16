@@ -4,8 +4,6 @@ from pathlib import Path
 
 
 def test_camada_de_personalidade_presente():
-    css = (Path(__file__).resolve().parents[1] / "docs/styles.css").read_text(
-        encoding="utf-8"
-    )
+    css = (Path(__file__).resolve().parents[1] / "docs/styles.css").read_text(encoding="utf-8")
     assert "Personalidade onda 2" in css
     assert "isca e armadilha" in css
