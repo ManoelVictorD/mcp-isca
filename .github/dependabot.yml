@@ -31,3 +31,15 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - dependencies
+  - package-ecosystem: npm
+    directory: /tools-qa
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: America/Sao_Paulo
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
