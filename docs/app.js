@@ -16,6 +16,7 @@ function mostrarSimulacao(nome) {
   alvoAtual = nome;
   ["vulneravel", "parcial", "blindado"].forEach(function (a) {
     el("alvo-" + a).classList.toggle("ativa", "simulado:" + a === nome);
+    el("alvo-" + a).setAttribute("aria-selected", String("simulado:" + a === nome));
   });
   var ferramenta = dados.simulacoes.ferramentas.filter(function (f) { return f.ferramenta === nome; })[0];
   el("nota").textContent = ferramenta.nota;
@@ -130,5 +131,9 @@ fetch("data/demo.json").then(function (r) { return r.json(); }).then(function (d
   el("btn-exemplo-cru").addEventListener("click", function () { exemplo(false); });
   el("btn-exemplo-blindado").addEventListener("click", function () { exemplo(true); });
   el("busca").addEventListener("input", function (e) { mostrarCatalogo(e.target.value); });
+  document.getElementById("carregando-inicial")?.remove();
+}).catch(function () {
+  document.getElementById("carregando-inicial")?.remove();
+  el("num-iscas").textContent = "erro ao carregar — recarregue a página";
 });
 

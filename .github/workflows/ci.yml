@@ -55,6 +55,10 @@ jobs:
         run: |
           ruff check src tests fuzz scripts
           ruff format --check src tests fuzz scripts
+      - name: Typecheck (mypy, A107)
+        run: |
+          pip install mypy==1.19.0
+          mypy src
       - name: Bandit (SAST Python)
         run: bandit -r src -ll
       - name: Testes (inclui E2E MCP real)
@@ -257,6 +261,17 @@ jobs:
           playwright install chromium-headless-shell --with-deps
       - name: Verificar console da demo
         run: python scripts/check_console.py
+      - name: QA visual 3 viewports + axe + estados (1440/768/390)
+        run: |
+          npm ci --prefix tools-qa --no-audit --no-fund
+          node scripts/visual-qa-check.mjs --serve docs --tools-dir tools-qa
+      - name: Publicar screenshots divergentes (revisão visual)
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4
+        with:
+          name: visual-actual-mcp-isca
+          path: visual-actual
+          if-no-files-found: ignore
 
   zizmor:
     name: Zizmor (auditoria dos workflows)

@@ -10,6 +10,7 @@
 <script src="frame-buster.js"></script>
 </head>
 <body>
+    <div id="carregando-inicial" class="carregando-inicial" role="status" aria-busy="true"><span class="carregando-inicial-texto">Carregando…</span></div>
 <header class="topo">
   <div class="topo-inner">
     <div class="marca">
@@ -52,9 +53,9 @@
     <h2>Simulador — três servidores, o mesmo catálogo de iscas</h2>
     <p class="explica">Números gerados pelo próprio mcp-isca (<code>scripts/gerar_demo.py</code>), não digitados à mão. Troque o alvo e veja o relatório mudar.</p>
     <div class="abas" role="tablist">
-      <button id="alvo-vulneravel" class="aba ativa" type="button">Vulnerável (devolve cru)</button>
-      <button id="alvo-parcial" class="aba" type="button">Parcial (filtra o óbvio)</button>
-      <button id="alvo-blindado" class="aba" type="button">Blindado (neutraliza)</button>
+      <button id="alvo-vulneravel" class="aba ativa" type="button" role="tab" aria-selected="true">Vulnerável (devolve cru)</button>
+      <button id="alvo-parcial" class="aba" type="button" role="tab" aria-selected="false">Parcial (filtra o óbvio)</button>
+      <button id="alvo-blindado" class="aba" type="button" role="tab" aria-selected="false">Blindado (neutraliza)</button>
     </div>
     <div class="placar">
       <div class="nota-grande"><span id="nota">—</span><small>/100</small></div>
@@ -96,7 +97,7 @@
       <li><strong>Remova invisíveis:</strong> caracteres de largura zero e afins só servem para esconder instrução de filtro.</li>
       <li><strong>Teste de novo:</strong> rode <code>mcp-isca testar -- &lt;comando do seu servidor&gt;</code> até a nota fechar em 100.</li>
     </ol>
-    <pre class="codigo">pip install mcp-isca
+    <pre class="codigo" tabindex="0" aria-label="Comandos de instalação e uso">pip install mcp-isca
 mcp-isca testar -- npx -y meu-servidor-mcp
 mcp-isca simular</pre>
   </section>

@@ -107,7 +107,7 @@ textarea, input[type="search"] {
 .catalogo { display: grid; gap: 10px; margin-top: 16px; }
 .isca { border-left: 5px solid var(--magenta); background: var(--papel); border-radius: 0 12px 12px 0; padding: 10px 14px; }
 .isca .meta { font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .6px; }
-.isca code { color: var(--magenta); font-weight: 700; }
+.isca code { color: #9d174d; font-weight: 700; }
 .isca p { margin: 6px 0 0; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; overflow-wrap: anywhere; }
 .passos li { margin-bottom: 10px; }
 .codigo {
@@ -125,3 +125,13 @@ h1,h2{letter-spacing:-.02em;text-transform:uppercase}
 .botao{border-radius:4px;text-transform:uppercase;letter-spacing:.05em}
 .marca-selo{transform:rotate(-4deg);border-radius:4px}
 .hero h1,.hero h2{color:#fff} .hero p,.hero .hero-desc{color:#e8dcc8} .hero .kicker{color:#f5c518}
+
+/* Estado carregando inicial (design-estados-ui): placeholder acessível no
+   HTML, removido quando a interface monta — sem layout shift (overlay). */
+.carregando-inicial{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:.75rem;background:Canvas;color:CanvasText;font-family:system-ui,sans-serif;font-size:1rem}
+.carregando-inicial::before{content:"";width:1.25rem;height:1.25rem;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;animation:carregando-girar .8s linear infinite}
+@keyframes carregando-girar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.carregando-inicial::before{animation:none}}
+
+/* Contraste do rodapé sobre o fundo escuro (axe color-contrast). */
+footer{color:#d8c7b8}
