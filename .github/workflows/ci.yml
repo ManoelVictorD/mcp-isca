@@ -24,6 +24,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -263,7 +266,7 @@ jobs:
         run: python scripts/check_console.py
       - name: QA visual 3 viewports + axe + estados (1440/768/390)
         run: |
-          npm ci --prefix tools-qa --no-audit --no-fund
+          npm ci --ignore-scripts --prefix tools-qa --no-audit --no-fund
           node scripts/visual-qa-check.mjs --serve docs --tools-dir tools-qa
       - name: Publicar screenshots divergentes (revisão visual)
         if: failure()
