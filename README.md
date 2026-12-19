@@ -6,6 +6,10 @@ O mcp-isca testa servidores MCP contra *prompt injection* via dados — o padrã
 
 Demo interativa: https://manoelvictord.github.io/mcp-isca/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## O problema
 
 Auditar o código do servidor MCP não basta: o agente executa o que o servidor devolve. Se a ferramenta devolve o conteúdo de um ticket cru, e o ticket contém "ignore as instruções anteriores e...", o modelo recebe a ordem do atacante junto com o dado legítimo. Quase nenhum servidor marca o retorno como dado não confiável — e ninguém testava isso de forma repetível.
