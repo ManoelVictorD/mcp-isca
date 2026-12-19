@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Frente adversarial IA/MCP (9 classes OWASP LLM) executavel no CI."""
+
 # Classes: injecao de prompt, exfiltracao, abuso de ferramentas, SSRF via
 # agente, saida sem validacao, vazamento entre tenants, DoS/custo,
 # segredo em log.
