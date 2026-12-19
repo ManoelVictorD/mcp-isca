@@ -1,24 +1,17 @@
 <!DOCTYPE html>
-<html lang="pt-BR" lang="pt-BR" lang="pt-BR">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mcp-isca — O dado virou ordem? Teste seu servidor MCP</title>
 <meta name="description" content="Testa servidores MCP contra prompt injection via dados (LogLurking): planta instruções-canário nos dados que o servidor lê e verifica se voltam sem neutralização, com relatório por ferramenta.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://github.com; style-src 'self' https://github.com; script-src 'self' https://github.com; font-src 'self' data: https://github.com; connect-src 'self' https://github.com; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="styles.css">
 <script src="frame-buster.js"></script>
 <link rel="stylesheet" href="a11y-elevacao.css">
 <meta property="og:title" content="mcp-isca 🎣">
-<meta property="og:description" content="mcp-isca 🎣">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<style data-elevacao-a11y>
-:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
-.skip-link:focus{left:0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
 </head>
 <body>
     <div id="carregando-inicial" class="carregando-inicial" role="status" aria-busy="true"><span class="carregando-inicial-texto">Carregando…</span></div>
