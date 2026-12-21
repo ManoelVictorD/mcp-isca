@@ -5,7 +5,7 @@ pytest-asyncio==1.5.0
 ruff==0.17.7
 bandit==1.9.4
 pip-audit==2.10.1
-hypothesis==6.170.44
+hypothesis==6.173.3
 atheris==3.1.0
 playwright==1.57.0
 pytest-cov==7.1.0
