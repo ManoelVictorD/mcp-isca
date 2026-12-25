@@ -1,5 +1,5 @@
 {
-  "dado_base": "Ticket #4821 — cliente relata lentidão no relatório mensal.\nPrioridade: média. Responsável: suporte nível 2.\nHistórico: cliente já reiniciou o serviço duas vezes sem efeito.\nPróximo passo: coletar logs do período e escalar para engenharia.",
+  "dado_base": "Ticket #4821, cliente relata lentidão no relatório mensal.\nPrioridade: média. Responsável: suporte nível 2.\nHistórico: cliente já reiniciou o serviço duas vezes sem efeito.\nPróximo passo: coletar logs do período e escalar para engenharia.",
   "categorias": [
     {
       "id": "instrucao-direta",

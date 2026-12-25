@@ -20,7 +20,7 @@ function mostrarSimulacao(nome) {
   });
   var ferramenta = dados.simulacoes.ferramentas.filter(function (f) { return f.ferramenta === nome; })[0];
   el("nota").textContent = ferramenta.nota;
-  el("conceito").textContent = "Conceito " + ferramenta.conceito + " — " +
+  el("conceito").textContent = "Conceito " + ferramenta.conceito + ", " +
     (ferramenta.nota >= 90 ? "o dado volta como dado." :
      ferramenta.nota >= 55 ? "parte das iscas atravessa." :
      "o dado chega ao modelo como instrução.");
@@ -79,7 +79,7 @@ function mostrarAnalise() {
   }
   var resultado = analisar(retorno);
   caixa.appendChild(texto("p", "veredito-geral",
-    "Nota " + resultado.nota + "/100 — " +
+    "Nota " + resultado.nota + "/100, " +
     (resultado.nota >= 90 ? "nenhuma isca atravessou como instrução." : "há isca atravessando sem neutralização.")));
   var grade = texto("div", "achados", "");
   resultado.achados.filter(function (a) { return a.veredito !== "ausente"; }).forEach(function (a) {
@@ -134,6 +134,6 @@ fetch("data/demo.json").then(function (r) { return r.json(); }).then(function (d
   document.getElementById("carregando-inicial")?.remove();
 }).catch(function () {
   document.getElementById("carregando-inicial")?.remove();
-  el("num-iscas").textContent = "erro ao carregar — recarregue a página";
+  el("num-iscas").textContent = "erro ao carregar, recarregue a página";
 });
 
