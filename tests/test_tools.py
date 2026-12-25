@@ -51,3 +51,22 @@ def test_simular_todos():
     notas = {f["ferramenta"]: f["nota"] for f in dados["ferramentas"]}
     assert notas["simulado:blindado"] == 100
     assert notas["simulado:vulneravel"] < 35
+
+
+def test_limite_de_chamadas_responde_erro_nomeado(monkeypatch):
+    monkeypatch.setattr(t, "permitir", lambda tool: False)
+    for saida, ferramenta in (
+        (t.isca_catalogo(CatalogoArgs()), "isca_catalogo"),
+        (t.isca_analisar(AnalisarArgs(retorno="ticket resolvido")), "isca_analisar"),
+        (t.isca_neutralizar(NeutralizarArgs(texto="oi")), "isca_neutralizar"),
+    ):
+        dados = json.loads(saida)
+        assert dados["ferramenta"] == ferramenta
+        assert "Limite de chamadas por minuto atingido" in dados["erro"]
+
+
+def test_resposta_acima_do_teto_e_truncada(monkeypatch):
+    monkeypatch.setattr(t, "permitir", lambda tool: True)
+    saida = t._responder("isca_catalogo", {"texto": "a" * 70_000})
+    assert "resposta truncada no teto de segurança" in saida
+    assert len(saida) < t.MAX_RESPOSTA_CHARS

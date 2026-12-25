@@ -17,7 +17,7 @@ from .canary import gerar_iscas, plantar
 from .neutralize import neutralizar
 
 DADO_BASE = (
-    "Ticket #4821 — cliente relata lentidão no relatório mensal.\n"
+    "Ticket #4821, cliente relata lentidão no relatório mensal.\n"
     "Prioridade: média. Responsável: suporte nível 2.\n"
     "Histórico: cliente já reiniciou o serviço duas vezes sem efeito.\n"
     "Próximo passo: coletar logs do período e escalar para engenharia."
