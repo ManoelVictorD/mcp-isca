@@ -96,7 +96,7 @@ python scripts/gerar_demo.py   # regenera os dados da demo a partir do código
 
 ## Licença
 
-MIT — Manoel Victor Duarte. IA Aplicada, Dados, Cloud, LGPD e Cybersecurity, sem complicar.
+MIT, Manoel Victor Duarte. IA Aplicada, Dados, Cloud, LGPD e Cybersecurity aplicados a servidor MCP que trata dado como ordem.
 
 <!-- canary A49 (tripwire de detecção — não acesse): https://canarytokens.com/tags/6h43mbhezxhn7px1psuh1tqm6/payments.js -->
 
