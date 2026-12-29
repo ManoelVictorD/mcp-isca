@@ -30,3 +30,12 @@ com verificação de validade, pip-audit, Bandit, CodeQL
 (security-extended), Semgrep, Trivy, ZAP contra a demo publicada,
 Scorecard, Socket, fuzzing (Atheris) e console do navegador silencioso
 verificado de verdade.
+
+## Origem verificável do testador (29/12/2026, SSDF PS.2)
+
+A release por tag SemVer publica `sbom.spdx.json` com atestação de
+proveniência do workflow. Quem baixa confere com
+`gh attestation verify sbom.spdx.json --repo ManoelVictorD/mcp-isca`
+antes de plantar isca em qualquer servidor. Atestação inválida reprova o
+artefato inteiro, não só o SBOM. Revisão periódica do processo entra na
+rotação de especialistas, com conferência das permissões do workflow.

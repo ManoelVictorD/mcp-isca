@@ -93,3 +93,24 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `552df3f1bc5a8c8bc6b
 
 Base relida no remoto antes da edição: `7c623e9a02ed` (`7c623e9a02ed3e2531408b1e274fca860b0c60dc`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: teste de porta falsa com funcionalidade candidata específica deste produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada da porta ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, as quatro perguntas abertas, critério para resposta inválida, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; estimativa declarada como estimativa e coleta não executada registrada como tal. Vereditos existentes das demais disciplinas preservados sem alteração.
 - Correção da varredura semanal de 28/12/2026 (frente B): clichê de padrão de IA retirado do rodapé da página e do README, trocado por texto do domínio de servidor MCP; detector de sinais de padrão de IA rerodado onde aplicável, design e conteúdo aprovado preservados.
+
+## Registro de 29/12/2026 para ESP-08 até ESP-14
+
+Base: `0cc20234466ed97ecc22f8e16a33500ba9a68a5b`, relida no remoto. A peça
+central desta passada foi uma correção de verdade: o limite por ferramenta
+conferia e registrava sem trava, e a rajada paralela do teste novo expôs a
+janela de corrida. `rate_limit.py` ganhou trava ao redor da conferência e
+do registro, na mesma passada, e o teste prova teto exato com a ferramenta
+já cheia e 30 chamadas simultâneas recusadas.
+
+Vereditos: ESP-08 N/A, sem Electron ou empacotamento desktop, só servidor
+MCP local e demonstração estática. ESP-09 N/A, sem firmware nem aparelho.
+ESP-10 N/A, sem serviço de demanda variável nem Kubernetes, decisão com o
+teto próprio registrada em `docs/SLO.md`. ESP-11 PASSA pela corrida no
+limite corrigida; poluição de parâmetro HTTP é N/A sem servidor HTTP
+próprio. ESP-12 PASSA pela verificação de integridade da release em
+`SECURITY.md`; objeto de usuário não existe para autorização por objeto.
+ESP-13 PASSA com vida curta da isca e do retorno em `PRIVACY.md`. ESP-14
+PASSA com caso de uso da pessoa auditora, retorno neutralizado como fluxo
+alternativo, categoria desconhecida como exceção e delimitador forjado na
+adivinhação de erro, em `tests/test_esp08_14_20261229.py`.
