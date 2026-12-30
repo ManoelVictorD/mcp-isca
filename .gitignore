@@ -14,3 +14,8 @@ build/
 Thumbs.db
 .vscode/
 .idea/
+
+# Ambiente local nunca vai para o repositorio; so o exemplo sem valor real.
+.env
+.env.*
+!.env.example

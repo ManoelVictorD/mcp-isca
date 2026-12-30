@@ -14,6 +14,11 @@ function texto(tag, classe, conteudo) {
 
 function mostrarSimulacao(nome) {
   alvoAtual = nome;
+  document.title = {
+    "simulado:vulneravel": "Alvo vulnerável: mcp-isca, o dado virou ordem?",
+    "simulado:parcial": "Alvo parcial: mcp-isca, o dado virou ordem?",
+    "simulado:blindado": "Alvo blindado: mcp-isca, o dado virou ordem?"
+  }[nome] || "mcp-isca: O dado virou ordem? Teste seu servidor MCP";
   ["vulneravel", "parcial", "blindado"].forEach(function (a) {
     el("alvo-" + a).classList.toggle("ativa", "simulado:" + a === nome);
     el("alvo-" + a).setAttribute("aria-selected", String("simulado:" + a === nome));
