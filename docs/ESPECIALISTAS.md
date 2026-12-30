@@ -114,3 +114,7 @@ ESP-13 PASSA com vida curta da isca e do retorno em `PRIVACY.md`. ESP-14
 PASSA com caso de uso da pessoa auditora, retorno neutralizado como fluxo
 alternativo, categoria desconhecida como exceção e delimitador forjado na
 adivinhação de erro, em `tests/test_esp08_14_20261229.py`.
+
+## ESP-01 Produto, passada de 30/12/2026
+
+Base relida no remoto antes da edição: `7069e44cde1f` (`7069e44cde1f900a1684f7be360b24e8bc56d224`). Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: análise conjunta de escolha com atributos e níveis reais deste produto, perfis completos combinados, proibição declarada antes de montar os perfis, tarefa de escolha com opção de não escolher nenhum, hipótese registrada antes da coleta, amostra alvo declarada como estimativa, utilidades parciais e importância relativa só após a coleta, simulação só dentro dos níveis testados e decisão cruzada com custo e teste real de compra. Registro declarado NÃO executado e sem coleta até rodar; nenhum número, demanda, preferência ou preço inventado como fato. Vereditos existentes das demais disciplinas preservados sem alteração.
