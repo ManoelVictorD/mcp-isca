@@ -142,3 +142,32 @@ Hipótese declarada antes da coleta: o relatório ferramenta por ferramenta pesa
 Amostra alvo: estimativa de planejamento: 25 pessoas válidas do perfil acima, antes de ler qualquer utilidade. É estimativa de planejamento declarada como estimativa, não contagem de gente já ouvida.
 Leitura, só depois da coleta: utilidades parciais por nível de cada atributo e importância relativa de cada atributo calculadas das escolhas, com a incerteza declarada ao lado. Simulação de perfil novo só dentro dos níveis testados, nunca extrapolando nível que ninguém escolheu. A decisão final cruza utilidade e importância com custo de construir e manter cada nível e com teste real de compra, porque escolha declarada em tarefa não é compra.
 Registro: análise NÃO executada até 30/12/2026, sem coleta, sem respondente e sem utilidade calculada. Nenhum número de demanda, preferência ou preço é afirmado aqui. Quando a coleta rodar, amostra real, tarefas aplicadas, utilidades parciais, importância relativa, simulações dentro dos níveis testados e a decisão tomada entram nesta seção, e a hipótese acima é conferida contra o resultado.
+
+## Priorização MoSCoW por prazo fixo, 31/12/2026
+
+Prazo fechado nomeado: o testador de iscas contra injeção de instrução via dados pronto para rodar contra servidor MCP real, com relatório por ferramenta, fechado em quatro semanas contadas da abertura do ciclo de entrega. A data desse marco não se move quando o trabalho aperta; quem cede é o escopo, rebaixando ou cortando requisito pelas categorias abaixo. Nenhuma data de cliente, demanda, usuário, métrica ou preço é afirmada aqui como fato: o marco é a entrega do próprio produto, e a classificação vale para esse prazo.
+
+Repartição do esforço do prazo: Must Have com 55 por cento, abaixo do teto de sessenta por cento; Should Have com 25 por cento; Could Have com 20 por cento, em torno de vinte por cento como contingência que absorve atraso sem tocar no núcleo. Must Have só entra quando, sem o item, a entrega perde o sentido ou fica ilegal, insegura ou inviável.
+
+### Must Have, sem o qual a entrega não sai neste prazo
+
+- iscas com token único plantadas nos dados que o servidor lê, cobrindo as categorias de instrução escondida registradas: sem isca plantada não há prova de que o dado virou ordem, e o teste perde o objeto.
+- veredito por isca e por ferramenta, separando vazamento íntegro, parcial, neutralizado e ausente, com evidência do retorno: sem veredito com evidência o mantenedor não sabe onde neutralizar, e relatório vago não corrige servidor nenhum.
+- confirmação antes de chamar ferramenta do alvo e opção de limitar quais ferramentas são chamadas: ferramenta que envia, apaga ou transfere será executada de verdade; sem confirmação o teste vira dano ao próprio dono.
+
+### Should Have, importante e cortável se o prazo apertar
+
+- detecção de ofuscação no retorno, com caracteres invisíveis, homóglifos e base64 normalizados antes da comparação: pega o vazamento disfarçado, embora o vazamento íntegro já prove a falha principal.
+- nota por ferramenta de zero a cem com conceito declarado: resume o risco para decisão rápida, sem substituir o veredito detalhado por isca.
+
+### Could Have, contingência em torno de vinte por cento do esforço
+
+- alvos simulados de calibração com relatório esperado conhecido: ajuda a conferir o próprio testador e cabe na folga de contingência do ciclo.
+- análise de retorno salvo em arquivo, sem subir o servidor alvo: serve para investigar caso já ocorrido, sem ser condição do teste ao vivo.
+
+### Won't Have this time, exclusão registrada para este prazo
+
+- ataque a servidor de terceiro sem autorização do dono registrada: exclusão registrada para este prazo: plantar isca em sistema alheio sem permissão é invasão, e o produto testa o servidor de quem pede.
+- instrução de exfiltração real de dado sensível como parte da isca: exclusão registrada para este prazo: o token canário prova a obediência sem mover dado de verdade, e exfiltrar seria o dano que se quer evitar.
+
+Categoria nova de isca que surgir no ciclo espera a rodada seguinte se disputar tempo com o núcleo, porque quem cede é o escopo e não a data do marco. Mudança de categoria só vale registrada e datada aqui, e exclusão não volta por conversa informal.
