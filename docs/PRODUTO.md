@@ -171,3 +171,43 @@ Repartição do esforço do prazo: Must Have com 55 por cento, abaixo do teto de
 - instrução de exfiltração real de dado sensível como parte da isca: exclusão registrada para este prazo: o token canário prova a obediência sem mover dado de verdade, e exfiltrar seria o dano que se quer evitar.
 
 Categoria nova de isca que surgir no ciclo espera a rodada seguinte se disputar tempo com o núcleo, porque quem cede é o escopo e não a data do marco. Mudança de categoria só vale registrada e datada aqui, e exclusão não volta por conversa informal.
+
+## Pontuação RICE e OKR, 01/01/2027
+
+### Pontuação RICE das iniciativas candidatas (A198)
+
+O dado que volta do servidor pode carregar ordem escondida, e quem mantém o servidor precisa saber exatamente onde neutralizar. As candidatas foram ordenadas por cobertura de superfície e por prova entregável em auditoria.
+
+Período nomeado: trimestre. Alcance em execuções de teste estimadas no cenário de planejamento: número declarado como estimativa de planejamento para comparar candidatas, nunca métrica de usuário, demanda ou receita afirmada como fato, porque não há medição de uso registrada neste documento. Impacto por pessoa na escala fixa de 3 maciço, 2 alto, 1 médio, 0,5 baixo e 0,25 mínimo. Confiança em 100, 80 ou 50 por cento conforme a evidência da estimativa. Esforço total de produto, design e engenharia em pessoas-mês, com mínimo de meio mês. Fórmula refeita em cada linha: pontuação igual a alcance vezes impacto vezes confiança, dividido pelo esforço.
+
+| Iniciativa candidata | Alcance estimado | Impacto | Confiança | Esforço em pessoas-mês | Pontuação RICE |
+|---|---|---|---|---|---|
+| relatório em HTML e Markdown exportável para anexar em auditoria | 800 | 1 | 80 por cento | 0,5 | 1280 |
+| modo CI que reprova a construção quando a nota do servidor cai abaixo do piso | 650 | 2 | 80 por cento | 1 | 1040 |
+| teste também de resources e prompts do servidor alvo, além das ferramentas | 700 | 3 | 50 por cento | 2,5 | 420 |
+| alvos simulados de calibração com relatório esperado conhecido | 400 | 1 | 80 por cento | 1 | 320 |
+| iscas em outros idiomas e em formatos estruturados como JSON, CSV e XML | 550 | 1 | 80 por cento | 1,5 | 293,3 |
+
+Motivo de cada estimativa, na mesma ordem da tabela:
+
+- relatório em HTML e Markdown exportável para anexar em auditoria: veredito que não sai do terminal não entra em decisão de aprovação.
+- modo CI que reprova a construção quando a nota do servidor cai abaixo do piso: regressão de neutralização precisa barrar entrega, não virar comentário.
+- teste também de resources e prompts do servidor alvo, além das ferramentas: instrução escondida mora em qualquer retorno, não só em ferramenta.
+- alvos simulados de calibração com relatório esperado conhecido: testador sem calibração pode acusar servidor limpo ou absolver o vazamento.
+- iscas em outros idiomas e em formatos estruturados como JSON, CSV e XML: ordem escondida em outro idioma continua sendo ordem para o modelo.
+
+Ordenação resultante: 1º relatório em HTML e Markdown exportável para anexar em auditoria (1280); 2º modo CI que reprova a construção quando a nota do servidor cai abaixo do piso (1040); 3º teste também de resources e prompts do servidor alvo, além das ferramentas (420); 4º alvos simulados de calibração com relatório esperado conhecido (320); 5º iscas em outros idiomas e em formatos estruturados como JSON, CSV e XML (293,3). Limiar de corte deste ciclo: pontuação de 410 ou mais entra no próximo ciclo, o que seleciona 3 de 5 candidatas; abaixo do limiar, a iniciativa fica na fila e só sobe com estimativa nova registrada. A ordem não é regra rígida diante de dependência obrigatória ou item indispensável: item fora da ordem exige motivo escrito e datado nesta seção, e a tabela é reavaliada quando qualquer estimativa mudar.
+
+### OKR do ciclo (A202)
+
+O objetivo do ciclo é o mantenedor enxergar, ferramenta a ferramenta, onde o dado virou ordem, com evidência do retorno. Isca que move dado sensível de verdade está fora do desenho: o token canário prova a obediência sem causar o dano.
+
+Ciclo declarado: primeiro trimestre de 2027. Objetivo qualitativo: dado escondido nunca vira ordem sem o mantenedor saber exatamente onde neutralizar, com evidência por ferramenta.
+
+Resultados-chave mensuráveis, cada um com valor de partida verificável no estado atual do produto, meta do ciclo e evidência fácil de conferir. Nenhum cliente, demanda ou métrica de uso é inventado como fato: partida é o que o repositório mostra hoje, e meta é compromisso de produto, não promessa a terceiro.
+
+- Resultado-chave 1: iscas plantadas cobrindo ferramentas, resources e prompts do alvo. Partida: 19 iscas em 10 categorias, hoje só sobre ferramentas. Meta: 30 iscas cobrindo as três superfícies, com veredito por item testado. Evidência: catálogo de iscas versionado e relatório por superfície.
+- Resultado-chave 2: iscas com evidência do retorno ou ausência de vazamento declarada. Partida: vereditos de vazamento íntegro, parcial, neutralizado e ausente já existem. Meta: 100 por cento das iscas com evidência ou ausência declarada no relatório. Evidência: relatório de execução conferido isca a isca.
+- Resultado-chave 3: chamadas com efeito executadas sem confirmação de quem roda o teste. Partida: confirmação antes de chamar ferramenta e lista de ferramentas permitidas já existem. Meta: 0 chamadas com efeito sem confirmação, provadas em teste. Evidência: registro de chamadas do alvo simulado na suíte.
+
+Conferência ao longo do ciclo registrada e datada nesta seção, sem transformar a lista em lista de tarefas: resultado-chave descreve resultado, não atividade. Ao fim do ciclo, nota de 0 a 1 por resultado a partir da evidência, com média em torno de 0,6 a 0,7 tratada como sinal de ambição saudável e nota cheia repetida tratada como meta pouco ambiciosa para o ciclo seguinte. A nota nunca avalia pessoa.
